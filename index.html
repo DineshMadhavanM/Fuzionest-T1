@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuzionest — Dealer Credit &amp; Payment Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l8-4v18" />
+              <path d="M19 21V11l-6-4" />
+              <path d="M9 9v.01" />
+              <path d="M9 12v.01" />
+              <path d="M9 15v.01" />
+              <path d="M9 18v.01" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Fuzionest</span>
+            <span class="brand-sub">Dealer Credit &amp; Pay</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li>
+            <button class="nav-item active" data-section="dashboard" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="dealers" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Dealers</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="outstanding" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Outstanding Payments</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="followups" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Follow-ups</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="history" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>Payment History</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="reports" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span>Reports</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-section="settings" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="region-badge">
+          <span class="dot-emerald"></span>
+          <span>Tamil Nadu Region &bull; 300 Dealers</span>
+        </div>
+        <p class="sample-disclaimer">UI Prototype &bull; Illustrative Sample Data</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dealer Payment Overview</h1>
+            <p class="page-subtitle">Centralized credit tracking &amp; follow-up management &mdash; Tamil Nadu</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Search dealers by name..."
+              aria-label="Search dealers by name"
+            />
+          </div>
+
+          <div class="date-pill" id="currentDateDisplay" title="Current Date">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>--</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-badge" id="notifCount">3</span>
+            </button>
+            <div class="notification-dropdown hidden" id="notificationDropdown" role="region" aria-label="Recent Notifications">
+              <div class="dropdown-header">
+                <span>Sample Alerts</span>
+                <span class="badge badge-neutral">Illustrative</span>
+              </div>
+              <ul class="notif-list">
+                <li>
+                  <strong>Overdue Invoice Alert</strong>
+                  <p>Vaigai Cement &amp; Steel (Madurai) is 12 days past due.</p>
+                </li>
+                <li>
+                  <strong>Follow-up Scheduled Today</strong>
+                  <p>2 dealer follow-ups assigned to Karthik R. are due today.</p>
+                </li>
+                <li>
+                  <strong>Payment Recorded</strong>
+                  <p>Noyyal Pipes &amp; Sanitary cleared ₹4.50 Lakhs.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button class="btn btn-outline print-btn" id="printReportBtn" type="button" title="Save Dashboard & Analysis as PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Export PDF</span>
+          </button>
+
+          <div class="user-profile">
+            <div class="avatar" aria-hidden="true">SH</div>
+            <div class="user-meta">
+              <span class="user-name">Sales Head</span>
+              <span class="user-role">Tamil Nadu Zone</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="mainContent">
+        <!-- Sample Data Notice Banner -->
+        <div class="sample-banner" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>
+            <strong>Illustrative Prototype:</strong> All figures, dealer balances, and follow-up records shown below are sample data for demonstration purposes &mdash; not live company or database records.
+          </span>
+        </div>
+
+        <!-- SECTION: KPI Summary (Shown on Dashboard & Outstanding) -->
+        <section class="dashboard-section" data-views="dashboard outstanding">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Outstanding</span>
+                <span class="kpi-icon navy">₹</span>
+              </div>
+              <div class="kpi-value">₹42.8 Lakhs</div>
+              <div class="kpi-foot">
+                <span class="kpi-tag">Illustrative Sample</span>
+                <span class="kpi-note">Across 30–60 day credit terms</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Overdue Amount</span>
+                <span class="kpi-icon red">!</span>
+              </div>
+              <div class="kpi-value text-danger">₹12.5 Lakhs</div>
+              <div class="kpi-foot">
+                <span class="kpi-tag">Illustrative Sample</span>
+                <span class="kpi-note">29.2% of total outstanding</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Dealers</span>
+                <span class="kpi-icon emerald">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">300</div>
+              <div class="kpi-foot">
+                <span class="kpi-tag">Illustrative Sample</span>
+                <span class="kpi-note">Tamil Nadu distribution network</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Follow-ups</span>
+                <span class="kpi-icon amber">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiPendingFollowups">28</div>
+              <div class="kpi-foot">
+                <span class="kpi-tag">Illustrative Sample</span>
+                <span class="kpi-note">Scheduled for sales reps</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: Payment Analytics (Shown on Dashboard) -->
+        <section class="dashboard-section" data-views="dashboard">
+          <div class="card analytics-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Payment Analytics &amp; Collection Trends</h2>
+                <p class="card-subtitle">Monthly collections, outstanding balances, and collection trend (Illustrative Sample Data in ₹ Lakhs)</p>
+              </div>
+              <div class="chart-legend-pills">
+                <span class="pill-item"><span class="swatch swatch-emerald"></span>Monthly Collections</span>
+                <span class="pill-item"><span class="swatch swatch-navy"></span>Outstanding Amount</span>
+                <span class="pill-item"><span class="swatch swatch-amber"></span>Collection Trend</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="paymentAnalyticsChart" aria-label="Monthly collections and outstanding amount chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Dealer Outstanding Table (Shown on Dashboard, Dealers, Outstanding) -->
+        <section class="dashboard-section" data-views="dashboard dealers outstanding">
+          <div class="card">
+            <div class="card-header table-header">
+              <div>
+                <h2 class="card-title">Dealer Outstanding Ledger</h2>
+                <p class="card-subtitle">Sample dealer accounts across Tamil Nadu (30&ndash;60 day credit cycle)</p>
+              </div>
+              <div class="table-controls">
+                <div class="filter-group" role="group" aria-label="Filter dealers by payment status">
+                  <button class="filter-btn active" data-status="All" type="button">All</button>
+                  <button class="filter-btn" data-status="Paid" type="button">Paid</button>
+                  <button class="filter-btn" data-status="Pending" type="button">Pending</button>
+                  <button class="filter-btn" data-status="Overdue" type="button">Overdue</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="dealerTable">
+                <thead>
+                  <tr>
+                    <th>Dealer Name</th>
+                    <th>Location</th>
+                    <th class="num">Invoice Amount</th>
+                    <th class="num">Paid Amount</th>
+                    <th class="num">Outstanding Amount</th>
+                    <th>Due Date</th>
+                    <th>Payment Status</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dealerTableBody">
+                  <!-- Populated by script.js -->
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="dealerResultCount">Showing 0 dealers</span>
+              <span class="muted-note">Illustrative sample ledger &bull; Amounts in INR (₹)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Follow-up Management (Shown on Dashboard & Follow-ups) -->
+        <section class="dashboard-section" data-views="dashboard followups">
+          <div class="card">
+            <div class="card-header table-header">
+              <div>
+                <h2 class="card-title">Follow-up Management</h2>
+                <p class="card-subtitle">Track sales representative follow-ups and mark completed calls</p>
+              </div>
+              <div class="table-controls">
+                <select id="followupFilterSelect" class="select-input" aria-label="Filter follow-ups by status">
+                  <option value="All">All Follow-ups</option>
+                  <option value="Pending">Pending Only</option>
+                  <option value="Completed">Completed Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="followupTable">
+                <thead>
+                  <tr>
+                    <th>Dealer Name</th>
+                    <th class="num">Outstanding Amount</th>
+                    <th>Last Follow-up</th>
+                    <th>Next Follow-up</th>
+                    <th>Assigned Sales Rep</th>
+                    <th>Follow-up Status</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="followupTableBody">
+                  <!-- Populated by script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Payment History (Shown on Payment History tab) -->
+        <section class="dashboard-section hidden-view" data-views="history">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Payment History</h2>
+                <p class="card-subtitle">Illustrative sample of recent dealer receipts recorded by the accounts team</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Receipt ID</th>
+                    <th>Dealer Name</th>
+                    <th>Location</th>
+                    <th>Payment Date</th>
+                    <th>Mode</th>
+                    <th class="num">Amount Received</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentHistoryBody">
+                  <!-- Populated by script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Settings (Shown on Settings tab) -->
+        <section class="dashboard-section hidden-view" data-views="settings">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Credit Policy &amp; Workspace Settings</h2>
+                <p class="card-subtitle">Illustrative configuration for Version 1 workflow (static prototype)</p>
+              </div>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <h3>Standard Credit Cycle</h3>
+                <p>Default credit window set to <strong>30&ndash;60 days</strong> from invoice date for Tamil Nadu dealers.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Follow-up Reminder Cadence</h3>
+                <p>Sales representatives receive reminders 3 days before due date and every 5 days once overdue.</p>
+              </div>
+              <div class="setting-item">
+                <h3>Data Source Mode</h3>
+                <p>Static frontend prototype with illustrative sample data. No live database or payment gateway is connected.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Problem Understanding & Version 1 Scope (Shown on Dashboard & Reports) -->
+        <section class="dashboard-section print-break" data-views="dashboard reports">
+          <div class="card analysis-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Problem Understanding &amp; Solution Design</h2>
+                <p class="card-subtitle">Business context, target users, pain points, and measurable outcomes for Fuzionest</p>
+              </div>
+              <span class="badge badge-navy">Project Brief</span>
+            </div>
+
+            <div class="analysis-grid">
+              <div class="analysis-block">
+                <h3>Primary Users</h3>
+                <ul class="structured-list">
+                  <li>
+                    <strong>Sales Representatives</strong>
+                    <span>Monitor dealer payments and manage scheduled follow-ups consistently.</span>
+                  </li>
+                  <li>
+                    <strong>Accounts Team</strong>
+                    <span>Track invoices, collections, and overdue payments in one centralized ledger.</span>
+                  </li>
+                  <li>
+                    <strong>Sales Head</strong>
+                    <span>Monitor overall outstanding amounts, regional aging, and team follow-up performance.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="analysis-block">
+                <h3>Top Three Pain Points</h3>
+                <ol class="structured-list numbered">
+                  <li>
+                    <strong>Manual Excel Tracking</strong>
+                    <span>Spreadsheet-based payment tracking causes version errors and reconciliation delays.</span>
+                  </li>
+                  <li>
+                    <strong>Inconsistent Phone Follow-ups</strong>
+                    <span>Ad-hoc phone reminders are hard to track, leading to forgotten follow-ups.</span>
+                  </li>
+                  <li>
+                    <strong>Lack of Real-time Visibility</strong>
+                    <span>The sales head lacks an instant view of total and overdue dealer balances.</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="analysis-grid second-row">
+              <div class="analysis-block goal-box">
+                <h3>Project Goal</h3>
+                <p>
+                  Build a centralized payment tracking solution that improves collection efficiency, reduces missed follow-ups, and provides clear visibility into dealer credit across all 300 Tamil Nadu dealers.
+                </p>
+              </div>
+
+              <div class="analysis-block">
+                <h3>Success Metrics</h3>
+                <ul class="metrics-list">
+                  <li>Reduction in overdue payments</li>
+                  <li>Reduction in missed follow-ups</li>
+                  <li>Improvement in on-time payment collection</li>
+                  <li>Faster access to dealer payment information</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Feature Not Included in Version 1 -->
+        <section class="dashboard-section" data-views="dashboard reports">
+          <div class="card scope-card">
+            <div class="scope-header">
+              <span class="badge badge-amber">Version 1 Scope Boundary</span>
+              <h2 class="card-title">Feature Not Included in Version 1</h2>
+            </div>
+            <p class="scope-lead">
+              <strong>Excluded Feature:</strong> Automated Payment Gateway Integration
+            </p>
+            <p class="scope-reason">
+              <strong>Reason:</strong> The initial priority is to solve the core operational problems of payment visibility, invoice tracking, and follow-up management. Automated payment gateway integration can be considered in a later version after validating the basic workflow with the sales and accounts teams.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dealer Payment Details Modal -->
+  <div class="modal-overlay hidden" id="dealerModal" role="dialog" aria-modal="true" aria-labelledby="modalDealerTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalDealerTitle">Dealer Payment Details</h3>
+          <p id="modalDealerSubtitle" class="modal-subtitle">Location &bull; Credit Terms</p>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated by script.js -->
+      </div>
+      <div class="modal-footer">
+        <span class="muted-note">Illustrative sample record</span>
+        <button class="btn btn-primary" id="modalDoneBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
